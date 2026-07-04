@@ -3289,3 +3289,244 @@ body:has(.v3-page) .floating-brand-wheel {
   .privacy-prose { font-size: 15px; }
   .privacy-prose h2 { font-size: 19px; }
 }
+
+/* ============================================
+   FX layer: magnet, tilt-glare, hero spotlight,
+   hero video, social pulse gallery
+   ============================================ */
+
+.fx-magnet {
+  display: inline-flex;
+}
+
+.fx-magnet__inner {
+  display: inline-flex;
+  transform: translate3d(var(--magnet-x, 0px), var(--magnet-y, 0px), 0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.fx-tilt {
+  perspective: 900px;
+  height: 100%;
+}
+
+.fx-tilt__inner {
+  position: relative;
+  height: 100%;
+  transform: rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.fx-tilt__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--glare-o, 0);
+  background: radial-gradient(
+    420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.14),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+/* Hero video backdrop */
+.v3-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+
+.v3-hero__video-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 5, 20, 0.72) 0%, rgba(10, 5, 20, 0.5) 45%, var(--v3-bg) 100%),
+    radial-gradient(ellipse 80% 60% at 30% 40%, rgba(10, 5, 20, 0.35), transparent 70%);
+}
+
+/* Hero mouse-follow spotlight */
+.v3-hero__spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    560px circle at var(--hero-spot-x, 50%) var(--hero-spot-y, 40%),
+    rgba(139, 92, 246, 0.14),
+    rgba(236, 72, 153, 0.06) 45%,
+    transparent 70%
+  );
+  transition: background 0.12s linear;
+}
+
+/* Value cards tilt wrapper keeps radius for glare */
+.v3-value__tilt,
+.v3-value__tilt .fx-tilt__inner {
+  border-radius: var(--v3-radius-sm);
+}
+
+.v3-value__tilt .v3-value {
+  height: 100%;
+}
+
+/* Social pulse gallery */
+.v3-social {
+  position: relative;
+  overflow: hidden;
+}
+
+.v3-social__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 45% at 20% 15%, rgba(139, 92, 246, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 80%, rgba(236, 72, 153, 0.08), transparent 70%);
+}
+
+.v3-social__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  position: relative;
+  z-index: 1;
+}
+
+.v3-social__cell {
+  min-height: 320px;
+}
+
+.v3-social__cell--tall {
+  min-height: 420px;
+}
+
+.v3-social__tilt,
+.v3-social__tilt .fx-tilt__inner {
+  border-radius: var(--v3-radius-sm, 20px);
+  height: 100%;
+}
+
+.v3-social__card {
+  position: relative;
+  margin: 0;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  border: 1px solid var(--v3-line);
+  background: var(--v3-surface);
+}
+
+.v3-social__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v3-social__tilt:hover .v3-social__card img {
+  transform: scale(1.08);
+}
+
+.v3-social__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(10, 5, 20, 0.88) 100%);
+  pointer-events: none;
+}
+
+.v3-social__card--coral::after {
+  background: linear-gradient(180deg, transparent 40%, rgba(60, 12, 28, 0.9) 100%);
+}
+
+.v3-social__card--magenta::after {
+  background: linear-gradient(180deg, transparent 40%, rgba(52, 8, 40, 0.9) 100%);
+}
+
+.v3-social__overlay {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v3-social__overlay strong {
+  font-family: var(--v3-display);
+  font-size: 17px;
+  color: var(--v3-ink);
+}
+
+.v3-social__overlay span {
+  font-size: 13px;
+  color: var(--v3-ink-dim);
+}
+
+/* Final CTA brand image layer */
+.v3-final__brand-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .v3-social__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .v3-social__grid {
+    grid-template-columns: 1fr;
+  }
+  .v3-social__cell,
+  .v3-social__cell--tall {
+    min-height: 300px;
+  }
+  .v3-hero__video {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-magnet__inner,
+  .fx-tilt__inner,
+  .v3-social__card img {
+    transform: none !important;
+    transition: none !important;
+  }
+  .v3-hero__spotlight {
+    display: none;
+  }
+}
+
+/* Scroll progress bar */
+.fx-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--v3-violet), var(--v3-magenta), var(--v3-coral));
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.5);
+  pointer-events: none;
+}

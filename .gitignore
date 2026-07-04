@@ -34,3 +34,6 @@ Thumbs.db
 
 # Playwright MCP temp artifacts (screenshots, snapshots, logs)
 .playwright-mcp/
+
+# Heavy AI-asset originals (WebP versions are served from public/)
+asset-originals/

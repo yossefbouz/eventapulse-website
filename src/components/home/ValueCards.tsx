@@ -1,5 +1,6 @@
 import { Compass, MapPin, Ticket, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import TiltGlare from "../fx/TiltGlare";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -57,20 +58,23 @@ export default function ValueCards() {
           variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }}
         >
           {values.map((v) => (
-            <motion.article
+            <motion.div
               key={v.title}
-              className={`v3-value v3-value--${v.tone}`}
               variants={{
                 hidden: { opacity: 0, y: 28 },
                 visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
               }}
             >
-              <div className={`v3-value__icon v3-value__icon--${v.tone}`}>
-                <v.icon size={20} aria-hidden="true" />
-              </div>
-              <h3>{v.title}</h3>
-              <p>{v.body}</p>
-            </motion.article>
+              <TiltGlare className="v3-value__tilt">
+                <article className={`v3-value v3-value--${v.tone}`}>
+                  <div className={`v3-value__icon v3-value__icon--${v.tone}`}>
+                    <v.icon size={20} aria-hidden="true" />
+                  </div>
+                  <h3>{v.title}</h3>
+                  <p>{v.body}</p>
+                </article>
+              </TiltGlare>
+            </motion.div>
           ))}
         </motion.div>
       </div>

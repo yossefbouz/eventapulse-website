@@ -9,6 +9,11 @@ export default function FinalCTA() {
   const reduce = useReducedMotion();
   return (
     <section id="join" className="v3-final" aria-labelledby="v3-final-title">
+      <div
+        className="v3-final__brand-image"
+        aria-hidden="true"
+        style={{ backgroundImage: "url(/marketing/generated/brand-pulse.webp)" }}
+      />
       <div className="v3-final__mesh" aria-hidden="true" />
       <div className="v3-final__noise" aria-hidden="true" />
 

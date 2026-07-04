@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, AnimatePresence } from "motion/react";
 import { Apple, MapPin, Sparkles } from "lucide-react";
 import { AppStoreBadge, GooglePlayBadge } from "../StoreBadges";
+import Magnet from "../fx/Magnet";
 
 const rotatingScreens = [
   "/marketing/screens/IMG_7852.PNG",
@@ -17,6 +18,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export default function HeroSection() {
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (reduce) return;
@@ -26,10 +28,42 @@ export default function HeroSection() {
     return () => window.clearInterval(id);
   }, [reduce]);
 
+  const handleSpotlight = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      if (reduce || !sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      sectionRef.current.style.setProperty(
+        "--hero-spot-x",
+        `${event.clientX - rect.left}px`,
+      );
+      sectionRef.current.style.setProperty(
+        "--hero-spot-y",
+        `${event.clientY - rect.top}px`,
+      );
+    },
+    [reduce],
+  );
+
   return (
-    <section className="v3-hero" aria-labelledby="v3-hero-title">
+    <section
+      ref={sectionRef}
+      className="v3-hero"
+      aria-labelledby="v3-hero-title"
+      onMouseMove={handleSpotlight}
+    >
       <div className="v3-hero__bg" aria-hidden="true">
+        <video
+          className="v3-hero__video"
+          src="/marketing/generated/hero-pulse.mp4"
+          poster="/marketing/generated/brand-pulse.webp"
+          autoPlay
+          muted
+          loop
+          playsInline
+        />
+        <div className="v3-hero__video-scrim" />
         <div className="v3-hero__grid" />
+        <div className="v3-hero__spotlight" />
         <motion.div
           className="v3-blob v3-blob--violet"
           animate={reduce ? undefined : { x: [0, 40, -20, 0], y: [0, -30, 20, 0] }}
@@ -76,8 +110,12 @@ export default function HeroSection() {
           </p>
 
           <div className="v3-hero__actions v3-hero__actions--badges">
-            <AppStoreBadge href={APP_STORE_URL} />
-            <GooglePlayBadge />
+            <Magnet>
+              <AppStoreBadge href={APP_STORE_URL} />
+            </Magnet>
+            <Magnet>
+              <GooglePlayBadge />
+            </Magnet>
           </div>
 
           <div className="v3-hero__meta">

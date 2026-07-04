@@ -1,12 +1,18 @@
+import { Suspense, lazy } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
-import UserPage from "./pages/UserPage";
-import OrganizerPage from "./pages/OrganizerPage";
-import HowItWorksPage from "./pages/HowItWorksPage";
-import TrustPage from "./pages/TrustPage";
-import ContactPage from "./pages/ContactPage";
-import PrivacyPage from "./pages/PrivacyPage";
+
+const UserPage = lazy(() => import("./pages/UserPage"));
+const OrganizerPage = lazy(() => import("./pages/OrganizerPage"));
+const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
+const TrustPage = lazy(() => import("./pages/TrustPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
+const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+
+function withSuspense(element: React.ReactNode) {
+  return <Suspense fallback={<div className="v3-page" aria-busy="true" />}>{element}</Suspense>;
+}
 
 export const router = createBrowserRouter([
   {
@@ -14,12 +20,12 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: "beta", element: <Navigate to="/" replace /> },
-      { path: "users", element: <UserPage /> },
-      { path: "organizers", element: <OrganizerPage /> },
-      { path: "how-it-works", element: <HowItWorksPage /> },
-      { path: "trust", element: <TrustPage /> },
-      { path: "contact", element: <ContactPage /> },
-      { path: "privacy", element: <PrivacyPage /> },
+      { path: "users", element: withSuspense(<UserPage />) },
+      { path: "organizers", element: withSuspense(<OrganizerPage />) },
+      { path: "how-it-works", element: withSuspense(<HowItWorksPage />) },
+      { path: "trust", element: withSuspense(<TrustPage />) },
+      { path: "contact", element: withSuspense(<ContactPage />) },
+      { path: "privacy", element: withSuspense(<PrivacyPage />) },
       // Redirect old routes
       { path: "user", element: <Navigate to="/users" replace /> },
       { path: "organizer", element: <Navigate to="/organizers" replace /> },

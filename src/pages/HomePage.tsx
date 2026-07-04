@@ -5,6 +5,7 @@ import HeroSection from "../components/home/HeroSection";
 import OrganizerCallout from "../components/home/OrganizerCallout";
 import ProductPreview from "../components/home/ProductPreview";
 import ProofBar from "../components/home/ProofBar";
+import SocialPulse from "../components/home/SocialPulse";
 import SplitEntry from "../components/home/SplitEntry";
 import TeamSection from "../components/home/TeamSection";
 import ValueCards from "../components/home/ValueCards";
@@ -49,6 +50,7 @@ export default function HomePage() {
       <DifferentiatorStrip />
       <ProofBar />
       <ProductPreview />
+      <SocialPulse />
       <ValueCards />
       <OrganizerCallout />
       <SplitEntry />

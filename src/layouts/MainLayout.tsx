@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import CircularText from "../components/CircularText.jsx";
 import DockNav from "../components/DockNav";
+import ScrollProgress from "../components/fx/ScrollProgress";
+import { useSmoothScroll } from "../hooks/useSmoothScroll";
 
 const navLinks = [
   { label: "Home", to: "/" },
@@ -13,6 +15,7 @@ const navLinks = [
 ];
 
 export default function MainLayout() {
+  useSmoothScroll();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const isHomeRoute = location.pathname === "/";
@@ -45,6 +48,7 @@ export default function MainLayout() {
       <a href="#main-content" className="skip-to-content">
         Skip to content
       </a>
+      <ScrollProgress />
       <header
         className={`main-header ${isHomeRoute ? "main-header--home" : ""} ${
           mobileOpen ? "is-menu-open" : ""
