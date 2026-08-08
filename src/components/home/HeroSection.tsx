@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, AnimatePresence } from "motion/react";
-import { Apple, MapPin, Sparkles } from "lucide-react";
+import { MapPin, Smartphone, Sparkles } from "lucide-react";
 import { AppStoreBadge, GooglePlayBadge } from "../StoreBadges";
 import Magnet from "../fx/Magnet";
 
@@ -12,6 +12,8 @@ const rotatingScreens = [
 ];
 
 const APP_STORE_URL = "https://apps.apple.com/cy/app/eventapulse/id6762138395";
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.eventapulse.app";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -95,8 +97,8 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
           >
             <span className="v3-chip__pulse" aria-hidden="true" />
-            <Apple size={13} aria-hidden="true" />
-            Live on the App Store · Cyprus 2026
+            <Smartphone size={13} aria-hidden="true" />
+            Live on iOS &amp; Android · Cyprus 2026
           </motion.div>
 
           <h1 id="v3-hero-title" className="v3-hero__title">
@@ -114,7 +116,7 @@ export default function HeroSection() {
               <AppStoreBadge href={APP_STORE_URL} />
             </Magnet>
             <Magnet>
-              <GooglePlayBadge />
+              <GooglePlayBadge href={PLAY_STORE_URL} />
             </Magnet>
           </div>
 

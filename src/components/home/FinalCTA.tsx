@@ -4,6 +4,8 @@ import { AppStoreBadge, GooglePlayBadge } from "../StoreBadges";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const APP_STORE_URL = "https://apps.apple.com/cy/app/eventapulse/id6762138395";
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.eventapulse.app";
 
 export default function FinalCTA() {
   const reduce = useReducedMotion();
@@ -24,18 +26,18 @@ export default function FinalCTA() {
         viewport={{ once: true, margin: "-100px" }}
         transition={{ duration: 0.9, ease: EASE }}
       >
-        <p className="v3-eyebrow v3-eyebrow--light">Live now on iOS</p>
+        <p className="v3-eyebrow v3-eyebrow--light">Live on iOS &amp; Android</p>
         <h2 id="v3-final-title" className="v3-final__title">
           Ready to discover{" "}
           <span className="v3-gradient-text v3-gradient-text--warm">Cyprus?</span>
         </h2>
         <p className="v3-final__sub">
-          Download EventaPulse free on the App Store. Android arriving this week.
+          Download EventaPulse free on the App Store or Google Play.
         </p>
 
         <div className="v3-final__actions v3-hero__actions--badges">
           <AppStoreBadge href={APP_STORE_URL} />
-          <GooglePlayBadge />
+          <GooglePlayBadge href={PLAY_STORE_URL} />
         </div>
       </motion.div>
     </section>

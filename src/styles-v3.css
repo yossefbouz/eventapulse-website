@@ -187,35 +187,17 @@
 }
 
 .store-badge--apple:hover,
-.store-badge--apple:focus-visible {
+.store-badge--apple:focus-visible,
+.store-badge--play:hover,
+.store-badge--play:focus-visible {
   transform: translateY(-2px);
   filter: brightness(1.08);
 }
 
-.store-badge--apple:focus-visible {
+.store-badge--apple:focus-visible,
+.store-badge--play:focus-visible {
   outline: 2px solid var(--v3-coral);
   outline-offset: 4px;
-}
-
-.store-badge--play.is-disabled {
-  opacity: 0.62;
-  cursor: not-allowed;
-}
-
-.store-badge__soon {
-  position: absolute;
-  top: -9px;
-  right: -8px;
-  padding: 3px 9px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #fff;
-  background: var(--v3-grad-warm);
-  border-radius: 999px;
-  box-shadow: 0 6px 16px rgba(255, 77, 109, 0.4);
-  white-space: nowrap;
 }
 
 @media (max-width: 560px) {

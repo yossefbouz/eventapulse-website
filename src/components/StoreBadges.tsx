@@ -1,9 +1,9 @@
-type AppStoreBadgeProps = {
+type StoreBadgeProps = {
   href: string;
   className?: string;
 };
 
-export function AppStoreBadge({ href, className }: AppStoreBadgeProps) {
+export function AppStoreBadge({ href, className }: StoreBadgeProps) {
   return (
     <a
       href={href}
@@ -22,12 +22,14 @@ export function AppStoreBadge({ href, className }: AppStoreBadgeProps) {
   );
 }
 
-export function GooglePlayBadge({ className }: { className?: string }) {
+export function GooglePlayBadge({ href, className }: StoreBadgeProps) {
   return (
-    <span
-      className={`store-badge store-badge--play is-disabled ${className ?? ""}`.trim()}
-      role="img"
-      aria-label="EventaPulse on Google Play — coming soon"
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`store-badge store-badge--play ${className ?? ""}`.trim()}
+      aria-label="Get EventaPulse on Google Play"
     >
       <svg viewBox="0 0 135 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
@@ -71,7 +73,6 @@ export function GooglePlayBadge({ className }: { className?: string }) {
           Google Play
         </text>
       </svg>
-      <span className="store-badge__soon">Coming soon</span>
-    </span>
+    </a>
   );
 }
