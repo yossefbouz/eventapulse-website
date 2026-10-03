@@ -33,7 +33,7 @@ const tiles: Tile[] = [
   },
   {
     kind: "video",
-    src: "/marketing/video/ScreenRecording_04-23-2026 19-34-52_1.mp4",
+    src: "/marketing/video/app-preview.mp4",
     title: "Live in the app",
     caption: "Smooth, instant, delightful",
     span: "v3-bento__tile--wide",
