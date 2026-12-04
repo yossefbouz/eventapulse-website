@@ -74,6 +74,12 @@ export const seoData = {
       "Every listing verified. Every payment secured. Learn about our moderation, refund policy, and transparent fees.",
     path: "/trust",
   },
+  studio: {
+    title: "EventaPulse Studio",
+    description:
+      "Lead generation for businesses in Cyprus: ad creative, Meta ads, a funnel page that filters, AI agents that qualify on WhatsApp, and a CRM that shows every step.",
+    path: "/studio",
+  },
   contact: {
     title: "Partner With Us",
     description:

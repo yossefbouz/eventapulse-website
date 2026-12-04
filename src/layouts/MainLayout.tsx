@@ -11,6 +11,7 @@ const navLinks = [
   { label: "For Organizers", to: "/organizers" },
   { label: "How It Works", to: "/how-it-works" },
   { label: "Trust", to: "/trust" },
+  { label: "Studio", to: "/studio" },
   { label: "Contact", to: "/contact" },
 ];
 

@@ -6,6 +6,7 @@ import {
   Workflow,
   ShieldCheck,
   Mail,
+  Megaphone,
   type LucideIcon,
 } from "lucide-react";
 
@@ -23,6 +24,7 @@ const items: DockItem[] = [
   { to: "/organizers", label: "For Organizers", icon: Sparkles },
   { to: "/how-it-works", label: "How It Works", icon: Workflow },
   { to: "/trust", label: "Trust", icon: ShieldCheck },
+  { to: "/studio", label: "Studio", icon: Megaphone },
   { to: "/contact", label: "Contact", icon: Mail },
 ];
 

@@ -9,6 +9,7 @@ const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
 const TrustPage = lazy(() => import("./pages/TrustPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const StudioPage = lazy(() => import("./pages/StudioPage"));
 
 function withSuspense(element: React.ReactNode) {
   return <Suspense fallback={<div className="v3-page" aria-busy="true" />}>{element}</Suspense>;
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
       { path: "organizers", element: withSuspense(<OrganizerPage />) },
       { path: "how-it-works", element: withSuspense(<HowItWorksPage />) },
       { path: "trust", element: withSuspense(<TrustPage />) },
+      { path: "studio", element: withSuspense(<StudioPage />) },
       { path: "contact", element: withSuspense(<ContactPage />) },
       { path: "privacy", element: withSuspense(<PrivacyPage />) },
       // Redirect old routes
