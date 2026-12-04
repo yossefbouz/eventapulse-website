@@ -3,6 +3,10 @@
    Builds on the v3 tokens and classes in styles-v3.css.
    ============================================================ */
 
+.studio-tight {
+  padding: clamp(56px, 7vw, 96px) 0;
+}
+
 /* Hero */
 .studio-hero {
   padding: clamp(120px, 14vw, 170px) 0 clamp(40px, 6vw, 80px);
@@ -10,7 +14,7 @@
 
 .studio-hero__inner {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1.2fr 0.8fr;
   gap: clamp(32px, 5vw, 72px);
   align-items: center;
 }
@@ -19,44 +23,96 @@
   font-size: clamp(44px, 6.4vw, 88px);
 }
 
-.studio-hero__media {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.studio-phone {
-  width: min(320px, 78vw);
-  aspect-ratio: 4 / 5;
-  border-radius: 28px;
-  overflow: hidden;
-  border: 1px solid var(--v3-line-bright);
-  box-shadow: 0 30px 80px rgba(139, 92, 246, 0.25), 0 10px 30px rgba(0, 0, 0, 0.5);
-  background: #000;
-}
-
-.studio-phone video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 .studio-caption {
   color: var(--v3-ink-mute);
   font-size: 13px;
-  margin: 14px 0 0;
-  text-align: center;
+  margin: 0;
 }
 
-/* Steps */
+/* Hero: the system as a vertical flow */
+.studio-flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.studio-flow__node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--v3-surface);
+  border: 1px solid var(--v3-line);
+  border-radius: var(--v3-radius-sm);
+  backdrop-filter: blur(14px);
+}
+
+.studio-flow__node + .studio-flow__node::before {
+  content: "";
+  position: absolute;
+  left: 37px;
+  top: -19px;
+  width: 2px;
+  height: 18px;
+  background: linear-gradient(180deg, var(--v3-violet), var(--v3-magenta));
+  opacity: 0.6;
+}
+
+.studio-flow__node.is-hot {
+  border-color: rgba(251, 113, 133, 0.55);
+  box-shadow: 0 12px 40px rgba(255, 77, 109, 0.25);
+}
+
+.studio-flow__icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: var(--v3-grad-cool);
+}
+
+.studio-flow__node.is-hot .studio-flow__icon {
+  background: var(--v3-grad-warm);
+}
+
+.studio-flow__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.studio-flow__text strong {
+  font-family: var(--v3-display);
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--v3-ink);
+}
+
+.studio-flow__text span {
+  font-size: 13px;
+  color: var(--v3-ink-mute);
+}
+
+/* Card grids */
+.studio-grid-3,
+.studio-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
 .studio-steps {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
 }
 
 .studio-step {
@@ -73,25 +129,16 @@
   color: var(--v3-ink-mute);
 }
 
-/* Case study blocks */
-.studio-case .v3-section__header {
-  margin-bottom: clamp(40px, 5vw, 64px);
-}
-
+/* Feature blocks */
 .studio-block {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1fr 1fr;
   gap: clamp(28px, 4vw, 64px);
   align-items: center;
   padding: clamp(28px, 4vw, 48px);
-  margin-bottom: 24px;
   background: var(--v3-surface);
   border: 1px solid var(--v3-line);
   border-radius: var(--v3-radius);
-}
-
-.studio-block--flip .studio-block__text {
-  order: 2;
 }
 
 .studio-block--wide {
@@ -123,21 +170,7 @@
   font-size: 16px;
   line-height: 1.6;
   margin: 0;
-  max-width: 560px;
-}
-
-.studio-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.studio-gallery img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: var(--v3-radius-sm);
-  display: block;
+  max-width: 600px;
 }
 
 .studio-checks {
@@ -161,104 +194,33 @@
   color: var(--v3-coral);
 }
 
-.studio-screens {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-}
-
-.studio-screens img {
-  width: min(46%, 240px);
-  height: auto;
-  display: block;
-  border-radius: 28px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-}
-
-.studio-screens img:last-child {
-  margin-top: 40px;
-}
-
-/* WhatsApp-style chat */
-.studio-chat {
-  width: min(420px, 100%);
-  justify-self: center;
-  background: #0b141a;
-  border: 1px solid var(--v3-line-bright);
-  border-radius: 24px;
-  padding: 0 14px 14px;
+/* The filter: bars that narrow */
+.studio-filter {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  overflow: hidden;
-}
-
-.studio-chat__head {
-  display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 -14px 6px;
-  padding: 12px 14px;
-  background: #1f2c34;
-  color: #e9edef;
-  font-weight: 600;
-  font-size: 15px;
 }
 
-.studio-chat__head img {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #000;
-}
-
-.studio-block .studio-bubble {
-  max-width: 85%;
-  padding: 8px 11px;
-  border-radius: 10px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: #e9edef;
-  margin: 0;
-}
-
-.studio-bubble--in {
-  align-self: flex-start;
-  background: #1f2c34;
-  border-top-left-radius: 2px;
-}
-
-.studio-bubble--out {
-  align-self: flex-end;
-  background: #005c4b;
-  border-top-right-radius: 2px;
-}
-
-.studio-bubble--photo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-/* The galley-kitchen image holds "before" on top and "after" below: show one half each. */
-.studio-crop {
-  display: block;
-  width: 220px;
-  max-width: 100%;
-  aspect-ratio: 2 / 1;
-  border-radius: 8px;
-  background: url("/studio/kitchen-galley.webp") no-repeat;
-  background-size: 100% 200%;
-}
-
-.studio-crop--before { background-position: 0 0; }
-.studio-crop--after { background-position: 0 100%; }
-
-.studio-block .studio-chat__note {
-  color: #8696a0;
-  font-size: 12px;
+.studio-filter li {
+  padding: 16px 18px;
+  border-radius: 14px;
   text-align: center;
-  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--v3-ink);
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+.studio-filter li.is-hot {
+  background: var(--v3-grad-warm);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(255, 77, 109, 0.35);
 }
 
 /* CRM board */
@@ -351,10 +313,146 @@
   font-weight: 400;
 }
 
-.studio-block--wide .studio-caption {
-  text-align: left;
+/* Who it's for */
+.studio-industries {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 900px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.studio-industries li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--v3-surface);
+  border: 1px solid var(--v3-line-bright);
+  font-size: 15px;
+  color: var(--v3-ink);
+}
+
+.studio-industries svg {
+  color: var(--v3-coral);
+}
+
+/* The example: one tile per step */
+.studio-example {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.studio-tile {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio-tile__media {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--v3-radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--v3-line-bright);
+  background: #000;
+}
+
+.studio-tile__media img,
+.studio-tile__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.studio-tile__media--screen {
+  background: #f4f3ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.studio-tile__media--screen img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.studio-tile figcaption {
+  color: var(--v3-ink-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.studio-tile figcaption span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--v3-coral);
+  margin-bottom: 4px;
+}
+
+/* WhatsApp-style chat */
+.studio-chat {
+  background: #0b141a;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.studio-bubble {
+  max-width: 88%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e9edef;
   margin: 0;
 }
+
+.studio-bubble--in {
+  align-self: flex-start;
+  background: #1f2c34;
+  border-top-left-radius: 2px;
+}
+
+.studio-bubble--out {
+  align-self: flex-end;
+  background: #005c4b;
+  border-top-right-radius: 2px;
+}
+
+.studio-bubble--photo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* The galley-kitchen image holds "before" on top and "after" below: show one half each. */
+.studio-crop {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border-radius: 8px;
+  background: url("/studio/kitchen-galley.webp") no-repeat;
+  background-size: 100% 200%;
+}
+
+.studio-crop--before { background-position: 0 0; }
+.studio-crop--after { background-position: 0 100%; }
 
 /* Layout on smaller screens */
 @media (max-width: 960px) {
@@ -363,17 +461,17 @@
     grid-template-columns: 1fr;
   }
 
-  .studio-block--flip .studio-block__text {
-    order: 0;
-  }
-
-  .studio-steps {
+  .studio-grid-3,
+  .studio-steps,
+  .studio-example {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 600px) {
-  .studio-steps {
+  .studio-grid-3,
+  .studio-steps,
+  .studio-example {
     grid-template-columns: 1fr;
   }
 
@@ -381,7 +479,7 @@
     padding: 22px 16px;
   }
 
-  .studio-screens img:last-child {
-    margin-top: 24px;
+  .studio-tile__media {
+    aspect-ratio: 1;
   }
 }
