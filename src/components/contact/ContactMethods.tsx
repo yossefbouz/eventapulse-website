@@ -1,9 +1,23 @@
-import { Mail, Instagram, MapPin } from "lucide-react";
+import { Mail, Instagram, MapPin, Phone } from "lucide-react";
 import { motion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const methods = [
+  {
+    icon: Phone,
+    label: "EventaPulse",
+    value: "+357 94 483882",
+    href: "tel:+35794483882",
+    tone: "violet" as const,
+  },
+  {
+    icon: Phone,
+    label: "Omar",
+    value: "+357 96 451345",
+    href: "tel:+35796451345",
+    tone: "magenta" as const,
+  },
   {
     icon: Mail,
     label: "Email",
