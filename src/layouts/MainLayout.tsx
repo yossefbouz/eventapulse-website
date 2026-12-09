@@ -125,7 +125,6 @@ export default function MainLayout() {
             <ul>
               <li><a href="mailto:info@eventapulse.com">info@eventapulse.com</a></li>
               <li><a href="mailto:events@eventapulse.com">events@eventapulse.com</a></li>
-              <li><a href="tel:+35794483882">+357 94 483882</a></li>
               <li><a href="tel:+35796451345">Omar: +357 96 451345</a></li>
               <li><a href="https://eventapulse.com">eventapulse.com</a></li>
             </ul>
