@@ -2,69 +2,31 @@ import { motion, useReducedMotion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type Tile = {
-  kind: "image" | "video";
-  src: string;
-  alt?: string;
-  title: string;
-  caption: string;
-  span: string;
-  accent: "coral" | "violet" | "magenta";
-};
-
-const tiles: Tile[] = [
+// Real app screenshots, shown whole (never cropped) inside a phone frame.
+const screens = [
   {
-    kind: "image",
-    src: "/marketing/screens/IMG_7852.PNG",
-    alt: "Halloumi Festival featured event with bold poster artwork",
-    title: "Halloumi Festival",
-    caption: "Featured events, curated weekly",
-    span: "v3-bento__tile--big",
-    accent: "coral",
+    src: "/marketing/app/discover.webp",
+    alt: "Discover screen with city filters and the Halloumi Festival Pop-up as featured event",
+    title: "Discover",
+    caption: "Every event in Cyprus, by city and category.",
   },
   {
-    kind: "image",
-    src: "/marketing/screens/IMG_7405.PNG",
-    alt: "City picker showing Nicosia, Larnaca, Paphos, Ayia Napa",
-    title: "Pick your city",
-    caption: "Every district, every vibe",
-    span: "v3-bento__tile--tall",
-    accent: "violet",
+    src: "/marketing/app/map.webp",
+    alt: "Map of Cyprus with event pins and filters for tonight, music, food and art",
+    title: "Map",
+    caption: "See what's on near you, across the island.",
   },
   {
-    kind: "video",
-    src: "/marketing/video/app-preview.mp4",
-    title: "Live in the app",
-    caption: "Smooth, instant, delightful",
-    span: "v3-bento__tile--wide",
-    accent: "magenta",
+    src: "/marketing/app/event.webp",
+    alt: "Event page for Napa Nights Foam Party with date, venue, map and Get Tickets button",
+    title: "Event page",
+    caption: "Date, place, map and tickets in one tap.",
   },
   {
-    kind: "image",
-    src: "/marketing/screens/IMG_7859.PNG",
-    alt: "Blue Hour Sessions concert event card",
-    title: "Blue Hour Sessions",
-    caption: "Concerts & nightlife",
-    span: "",
-    accent: "violet",
-  },
-  {
-    kind: "image",
-    src: "/marketing/screens/IMG_7865.PNG",
-    alt: "Profile page with saved events",
-    title: "Your profile",
-    caption: "Save, follow, share",
-    span: "",
-    accent: "coral",
-  },
-  {
-    kind: "image",
-    src: "/marketing/screens/IMG_7738.PNG",
-    alt: "Workshop and seminar discovery screen",
-    title: "Workshops & talks",
-    caption: "Learn something new",
-    span: "",
-    accent: "magenta",
+    src: "/marketing/app/calendar.webp",
+    alt: "Calendar screen listing the events on one day",
+    title: "Calendar",
+    caption: "Plan your week, day by day.",
   },
 ];
 
@@ -72,7 +34,7 @@ export default function ProductPreview() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="v3-section v3-bento-section" aria-labelledby="v3-bento-title">
+    <section className="v3-section v3-screens-section" aria-labelledby="v3-screens-title">
       <div className="v3-container">
         <motion.header
           className="v3-section__header"
@@ -82,58 +44,37 @@ export default function ProductPreview() {
           transition={{ duration: 0.7, ease: EASE }}
         >
           <p className="v3-eyebrow">Inside the app</p>
-          <h2 id="v3-bento-title">
+          <h2 id="v3-screens-title">
             A feed that{" "}
             <span className="v3-gradient-text">feels like Cyprus.</span>
           </h2>
           <p className="v3-section__sub">
             Real events, real photography, real cities. Everything you want to
-            do — in one place.
+            do, in one place.
           </p>
         </motion.header>
 
-        <motion.div
-          className="v3-bento"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.08 } },
-          }}
-        >
-          {tiles.map((t) => (
-            <motion.article
-              key={t.title}
-              className={`v3-bento__tile ${t.span} v3-bento__tile--${t.accent}`}
-              variants={{
-                hidden: { opacity: 0, y: 30 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } },
-              }}
-              whileHover={reduce ? undefined : { y: -6 }}
-              transition={{ duration: 0.3, ease: EASE }}
+        <ol className="v3-screens">
+          {screens.map((s, i) => (
+            <motion.li
+              key={s.title}
+              className="v3-screens__item"
+              initial={reduce ? false : { opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, delay: i * 0.1, ease: EASE }}
             >
-              <div className="v3-bento__media">
-                {t.kind === "video" ? (
-                  <video
-                    src={t.src}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <img src={t.src} alt={t.alt ?? ""} loading="lazy" />
-                )}
+              <div className="v3-screens__phone">
+                <img src={s.src} alt={s.alt} loading="lazy" width={585} height={1266} />
               </div>
-              <div className="v3-bento__overlay">
-                <strong>{t.title}</strong>
-                <span>{t.caption}</span>
-              </div>
-            </motion.article>
+              <p className="v3-screens__label">
+                <span className="v3-screens__num">0{i + 1}</span>
+                <strong>{s.title}</strong>
+                <span>{s.caption}</span>
+              </p>
+            </motion.li>
           ))}
-        </motion.div>
+        </ol>
       </div>
     </section>
   );
