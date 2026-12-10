@@ -9,6 +9,7 @@ import SocialPulse from "../components/home/SocialPulse";
 import SplitEntry from "../components/home/SplitEntry";
 import TeamSection from "../components/home/TeamSection";
 import ValueCards from "../components/home/ValueCards";
+import WhatsNew from "../components/home/WhatsNew";
 import { useSeo, seoData } from "../utils/seo";
 
 export default function HomePage() {
@@ -50,6 +51,7 @@ export default function HomePage() {
       <DifferentiatorStrip />
       <ProofBar />
       <ProductPreview />
+      <WhatsNew />
       <SocialPulse />
       <ValueCards />
       <OrganizerCallout />
