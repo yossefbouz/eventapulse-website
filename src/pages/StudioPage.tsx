@@ -1,427 +1,301 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
-import {
-  ArrowRight,
-  Bot,
-  Building2,
-  Check,
-  Clapperboard,
-  Dumbbell,
-  Filter,
-  Handshake,
-  HardHat,
-  KanbanSquare,
-  Megaphone,
-  PartyPopper,
-  PhoneOff,
-  Stethoscope,
-  TimerOff,
-  HelpCircle,
-  Wrench,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { useSeo, seoData } from "../utils/seo";
 import "../studio.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const flow = [
-  { icon: Clapperboard, title: "Ad creative", meta: "Video, images, copy" },
-  { icon: Megaphone, title: "Meta ads", meta: "Facebook and Instagram" },
-  { icon: Filter, title: "Funnel page", meta: "A few quick questions" },
-  { icon: Bot, title: "AI agent", meta: "Replies on WhatsApp in seconds" },
-  { icon: KanbanSquare, title: "CRM", meta: "Qualified · call booked", hot: true },
+const rules = [
+  "Replied to the assistant on WhatsApp",
+  "Owns the property, or is buying it",
+  "Lives in a district Mema covers",
+  "Wants to start, not just looking",
 ];
 
-const problems = [
-  {
-    icon: PhoneOff,
-    title: "Leads that never answer",
-    body: "A name and a number from a form, and nobody picks up when you call.",
-  },
-  {
-    icon: TimerOff,
-    title: "Calls that go nowhere",
-    body: "Hours spent with people who can't afford it, live too far, or were just curious.",
-  },
-  {
-    icon: HelpCircle,
-    title: "No idea what works",
-    body: "Money goes into ads, but nobody can say which ad brought a paying client.",
-  },
-];
+const rings = ["Sees the ad", "Fills in the form", "Talks to the assistant"];
 
-const steps = [
+const parts = [
   {
-    icon: Clapperboard,
-    title: "Ad creative",
-    body: "Images, video and copy made for your offer. Where it helps, AI visuals show people the result before they buy.",
+    name: "Ad creative",
+    body: "Video, photos and words made for your offer, with AI visualisations where they help people picture the result.",
   },
   {
-    icon: Megaphone,
-    title: "Meta ads",
-    body: "We launch and manage your Facebook and Instagram campaigns, and trace every lead back to the ad that brought it.",
+    name: "Meta campaigns",
+    body: "Facebook and Instagram, checked every morning. Each enquiry is traced back to the ad that brought it.",
   },
   {
-    icon: Filter,
-    title: "Funnel page",
-    body: "A short page that asks what matters to you: need, area, budget, timing. Time-wasters filter themselves out.",
+    name: "The form",
+    body: "A short page that asks the few questions that decide whether a client is right for you.",
   },
   {
-    icon: Bot,
-    title: "AI agents",
-    body: "An assistant writes first on WhatsApp, answers questions, collects details and hands over only the serious ones.",
+    name: "WhatsApp assistant",
+    body: "Writes within seconds, collects photos and details, and passes the serious people to your team.",
   },
   {
-    icon: KanbanSquare,
-    title: "CRM",
-    body: "Every lead on one board, from new to won, with reminders so nobody slips through.",
-  },
-  {
-    icon: Handshake,
-    title: "You close",
-    body: "You get a qualified client with the full story, ready for the call, the visit or the sale.",
+    name: "CRM and dashboard",
+    body: "Every enquiry on one board from new to signed, with reminders and a weekly report on where people drop off.",
   },
 ];
 
-const filterBars = [
-  "People who see your ad",
-  "Click and answer the questions",
-  "Chat with the AI agent",
-  "Qualified: you call them",
-];
+/** The three arcs of the Eventa Pulse logo, drawn as strokes. */
+function PulseArcs({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 200 200" aria-hidden="true">
+      <circle className="arc arc--violet" cx="100" cy="100" r="92" pathLength={100} style={{ "--len": 48, "--rot": "135deg" } as CSSProperties} />
+      <circle className="arc arc--orange" cx="100" cy="100" r="84" pathLength={100} style={{ "--len": 52, "--rot": "20deg" } as CSSProperties} />
+      <circle className="arc arc--cyan" cx="100" cy="100" r="76" pathLength={100} style={{ "--len": 56, "--rot": "305deg" } as CSSProperties} />
+    </svg>
+  );
+}
 
-const criteria = ["Needs what you sell", "In your area", "Has the budget", "Ready to start", "Makes the decision"];
-
-const board = [
-  { stage: "New", cards: [["Lead #214", "Video ad · Instagram"], ["Lead #213", "Carousel · Facebook"]] },
-  { stage: "Contacted", cards: [["Lead #210", "AI agent replied"]] },
-  { stage: "Qualified", cards: [["Lead #209", "Budget ✓ · ready now"]] },
-  { stage: "Call booked", cards: [["Lead #205", "Thu 17:00"]] },
-  { stage: "Won", cards: [["Lead #198", "Signed"]] },
-];
-
-const funnel = ["Ad", "Form", "Qualified", "Call", "Visit", "Client"];
-
-const industries = [
-  { icon: HardHat, label: "Construction and renovation" },
-  { icon: Building2, label: "Real estate" },
-  { icon: Stethoscope, label: "Clinics and beauty" },
-  { icon: Dumbbell, label: "Gyms and coaching" },
-  { icon: PartyPopper, label: "Events and venues" },
-  { icon: Wrench, label: "Home services" },
-];
-
-function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
       initial={reduce ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: EASE }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.7, ease: EASE, delay }}
     >
       {children}
     </motion.div>
   );
 }
 
-function SectionHeader({ eyebrow, id, title, accent, sub }: { eyebrow: string; id: string; title: string; accent: string; sub?: string }) {
+function Stop({ time, title, children, art, i }: { time: string; title: string; children: ReactNode; art: ReactNode; i: number }) {
+  const reduce = useReducedMotion();
   return (
-    <Reveal className="v3-section__header">
-      <p className="v3-eyebrow">{eyebrow}</p>
-      <h2 id={id}>
-        {title} <span className="v3-gradient-text">{accent}</span>
-      </h2>
-      {sub && <p className="v3-section__sub">{sub}</p>}
-    </Reveal>
+    <motion.li
+      className="route__stop"
+      initial={reduce ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.6, ease: EASE, delay: reduce ? 0 : i * 0.08 }}
+    >
+      <span className="route__time">{time}</span>
+      <div className="route__art">{art}</div>
+      <h3>{title}</h3>
+      <p>{children}</p>
+    </motion.li>
   );
 }
 
 export default function StudioPage() {
   useSeo(seoData.studio);
-  const reduce = useReducedMotion();
 
   return (
     <div className="v3-page studio" id="top">
       {/* Hero */}
-      <section className="studio-hero" aria-labelledby="studio-hero-title">
-        <div className="v3-container studio-hero__inner">
-          <Reveal className="studio-hero__copy">
-            <p className="v3-eyebrow">EventaPulse Studio</p>
-            <h1 id="studio-hero-title" className="v3-hero__title studio-hero__title">
-              Qualified clients. <span className="v3-gradient-text">Not just leads.</span>
-            </h1>
-            <p className="v3-hero__sub">
-              We build and run your whole lead system: the ads, a funnel that filters, AI agents
-              that qualify every enquiry on WhatsApp, and a CRM that shows every step. You only
-              talk to people ready to buy.
+      <section className="sx-hero" aria-labelledby="studio-hero-title">
+        <div className="v3-container sx-hero__inner">
+          <Reveal className="sx-hero__copy">
+            <p className="sx-label">
+              <PulseArcs className="sx-label__mark" />
+              EventaPulse Studio
+              <span>Lead generation for businesses in Cyprus</span>
             </p>
-            <div className="v3-hero__actions">
+            <h1 id="studio-hero-title" className="sx-hero__title">
+              From one ad to a <em>booked call.</em>
+            </h1>
+            <p className="sx-hero__sub">
+              We make the ad and run it on Facebook and Instagram. A WhatsApp assistant talks to everyone
+              who answers, and you call the people who have a real job, a budget and a start date.
+            </p>
+            <div className="sx-hero__actions">
               <Link to="/contact" className="v3-btn v3-btn--primary v3-btn--large">
-                Work with us
+                Book a call
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              <a href="#system" className="v3-btn v3-btn--ghost v3-btn--large">
-                How it works
+              <a href="#route" className="sx-link">
+                Follow one enquiry
               </a>
             </div>
           </Reveal>
-          <motion.ol
-            className="studio-flow"
-            aria-label="The lead system, from ad to client"
-            initial="hidden"
-            animate="visible"
-            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.15, delayChildren: 0.3 } } }}
-          >
-            {flow.map((f) => (
-              <motion.li
-                key={f.title}
-                className={`studio-flow__node ${f.hot ? "is-hot" : ""}`.trim()}
-                variants={{
-                  hidden: reduce ? { opacity: 1 } : { opacity: 0, x: 30 },
-                  visible: { opacity: 1, x: 0, transition: { duration: 0.6, ease: EASE } },
-                }}
-              >
-                <span className="studio-flow__icon">
-                  <f.icon size={18} aria-hidden="true" />
-                </span>
-                <span className="studio-flow__text">
-                  <strong>{f.title}</strong>
-                  <span>{f.meta}</span>
-                </span>
-              </motion.li>
-            ))}
-          </motion.ol>
+
+          <figure className="sx-hero__stage">
+            <PulseArcs className="sx-hero__arcs" />
+            <div className="sx-phone">
+              <video
+                src="/studio/mema-ad.mp4"
+                poster="/studio/mema-ad-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label="Video ad for N. Mema Construction: send a photo of your space and see it renovated"
+              />
+            </div>
+            <figcaption className="sx-hero__caption">
+              Our video ad for N. Mema Construction, a renovation company in Cyprus.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* The problem */}
-      <section className="v3-section studio-tight" aria-labelledby="studio-problem-title">
+      {/* One enquiry, start to finish */}
+      <section className="sx-section" id="route" aria-labelledby="studio-route-title">
         <div className="v3-container">
-          <SectionHeader
-            eyebrow="The problem"
-            id="studio-problem-title"
-            title="Most lead generation"
-            accent="stops at the form."
-            sub="You pay for leads, then do all the sorting yourself."
-          />
-          <div className="studio-grid-3">
-            {problems.map((p) => (
-              <Reveal key={p.title} className="v3-value">
-                <div className="v3-value__icon v3-value__icon--coral">
-                  <p.icon size={20} aria-hidden="true" />
-                </div>
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+          <Reveal className="sx-head">
+            <p className="sx-kicker">The route</p>
+            <h2 id="studio-route-title">Follow one enquiry.</h2>
+            <p>
+              This is how a homeowner reaches N. Mema Construction. The ad, the form and the visualisation
+              are real. Maria is an example.
+            </p>
+          </Reveal>
 
-      {/* The system */}
-      <section className="v3-section studio-tight" id="system" aria-labelledby="studio-steps-title">
-        <div className="v3-container">
-          <SectionHeader
-            eyebrow="The system"
-            id="studio-steps-title"
-            title="From the first ad"
-            accent="to a signed client."
-            sub="One team builds and runs every step, so nothing gets lost between the ad and your phone call."
-          />
-          <ol className="studio-steps">
-            {steps.map((s, i) => (
-              <li key={s.title} className="v3-value studio-step">
-                <span className="studio-step__n">{String(i + 1).padStart(2, "0")}</span>
-                <div className="v3-value__icon v3-value__icon--violet">
-                  <s.icon size={20} aria-hidden="true" />
+          <ol className="route">
+            <Stop
+              i={0}
+              time="0:00"
+              title="She sees the ad"
+              art={<img src="/studio/mema-ad-poster.jpg" alt="Instagram ad: send us a photo of your space" loading="lazy" />}
+            >
+              A video on Instagram offers a free AI visualisation of her space. She taps Apply now.
+            </Stop>
+            <Stop
+              i={1}
+              time="+1 min"
+              title="Five questions"
+              art={
+                <div className="route__forms">
+                  <img src="/studio/form-renovate.webp" alt="Form question: what do you want to renovate? Kitchen" loading="lazy" />
+                  <img src="/studio/form-budget.webp" alt="Form question: what's your budget? €10,000 to €25,000" loading="lazy" />
                 </div>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))}
+              }
+            >
+              What she wants done, where, whether she owns the place, her budget and when she wants to start.
+            </Stop>
+            <Stop
+              i={2}
+              time="+1 min"
+              title="WhatsApp writes first"
+              art={
+                <div className="studio-chat" aria-label="Example WhatsApp conversation">
+                  <p className="studio-bubble studio-bubble--in">
+                    Hi Maria! Send us a few photos of your space and we'll prepare a free AI visualisation.
+                  </p>
+                  <div className="studio-bubble studio-bubble--out studio-bubble--photo">
+                    <span className="studio-crop studio-crop--before" />
+                    Here's my kitchen.
+                  </div>
+                </div>
+              }
+            >
+              The assistant greets her by name and asks for photos. She sends her kitchen.
+            </Stop>
+            <Stop
+              i={3}
+              time="+25 min"
+              title="She sees it finished"
+              art={<img className="is-whole" src="/studio/kitchen-galley.webp" alt="Galley kitchen before, and an AI visualisation of it renovated" loading="lazy" />}
+            >
+              Our team turns her photo into an AI visualisation and sends it back in the same chat.
+            </Stop>
+            <Stop
+              i={4}
+              time="Next day"
+              title="The owner calls her"
+              art={
+                <div className="route__crm" aria-label="CRM card, sample data">
+                  <ol className="route__stages" aria-hidden="true">
+                    <li>New</li>
+                    <li>Contacted</li>
+                    <li>Qualified</li>
+                    <li className="is-now">Call booked</li>
+                  </ol>
+                  <div className="route__card">
+                    <strong>Maria</strong>
+                    <span>Kitchen · Limassol</span>
+                    <span>Owns it · €10–25k · 1 to 3 months</span>
+                    <span>2 photos · visualisation sent</span>
+                    <b>Call Thu 17:00</b>
+                  </div>
+                  <small>Sample card</small>
+                </div>
+              }
+            >
+              She picked the time. He calls with her photos, budget and answers already in front of him.
+            </Stop>
           </ol>
         </div>
       </section>
 
-      {/* The filter */}
-      <section className="v3-section studio-tight" aria-labelledby="studio-filter-title">
-        <div className="v3-container">
-          <Reveal className="studio-block">
-            <div className="studio-block__text">
-              <span className="studio-block__n">Qualification</span>
-              <h3 id="studio-filter-title">Every lead is filtered twice before it reaches you.</h3>
-              <p>
-                First the funnel page asks the questions that matter for your business. Then the AI
-                agent talks to each person on WhatsApp and checks the rest. You set the rules; only
-                the people who pass get to your phone.
-              </p>
-              <ul className="studio-checks">
-                {criteria.map((c) => (
-                  <li key={c}>
+      {/* Who gets through */}
+      <section className="sx-section" aria-labelledby="studio-filter-title">
+        <div className="v3-container sx-filter">
+          <Reveal className="sx-filter__rings">
+            <ol className="rings" aria-label="How enquiries narrow down">
+              {rings.map((r, i) => (
+                <li key={r} className={`rings__ring rings__ring--${i}`}>
+                  <span>{r}</span>
+                </li>
+              ))}
+              <li className="rings__core">
+                <span>Reaches your phone</span>
+              </li>
+            </ol>
+          </Reveal>
+          <Reveal className="sx-filter__copy" delay={0.1}>
+            <p className="sx-kicker">Who gets through</p>
+            <h2 id="studio-filter-title">You decide who is worth a call.</h2>
+            <p>
+              The form and the assistant check every enquiry against your rules. People who don't pass still
+              get a polite answer. They never reach your phone.
+            </p>
+            <div className="sx-rules">
+              <p className="sx-rules__title">Qualified, for N. Mema Construction</p>
+              <ul>
+                {rules.map((r) => (
+                  <li key={r}>
                     <Check size={16} aria-hidden="true" />
-                    {c}
+                    {r}
                   </li>
                 ))}
               </ul>
             </div>
-            <ol className="studio-filter" aria-label="How leads narrow down">
-              {filterBars.map((b, i) => (
-                <li key={b} style={{ width: `${100 - i * 18}%` }} className={i === filterBars.length - 1 ? "is-hot" : undefined}>
-                  {b}
-                </li>
-              ))}
-            </ol>
           </Reveal>
         </div>
       </section>
 
-      {/* The CRM */}
-      <section className="v3-section studio-tight" aria-labelledby="studio-crm-title">
+      {/* What we run */}
+      <section className="sx-section" aria-labelledby="studio-parts-title">
         <div className="v3-container">
-          <Reveal className="studio-block studio-block--wide">
-            <div className="studio-block__text">
-              <span className="studio-block__n">Your CRM</span>
-              <h3 id="studio-crm-title">See every lead, every step, on one board.</h3>
-              <p>
-                Leads move by themselves as the AI agent works. Your team marks calls, visits and
-                wins, gets reminders, and a weekly dashboard shows where leads drop off, so we fix
-                the biggest leak first.
-              </p>
-            </div>
-            <div className="studio-board" aria-label="CRM board, sample data">
-              {board.map((col) => (
-                <div key={col.stage} className="studio-board__col">
-                  <h4>
-                    {col.stage} <span>{col.cards.length}</span>
-                  </h4>
-                  {col.cards.map(([title, meta]) => (
-                    <div key={title} className="studio-board__card">
-                      <strong>{title}</strong>
-                      <span>{meta}</span>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-            <ol className="studio-funnel" aria-label="What the weekly dashboard follows">
-              {funnel.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ol>
-            <p className="studio-caption">Sample data</p>
+          <Reveal className="sx-head">
+            <p className="sx-kicker">What we run</p>
+            <h2 id="studio-parts-title">Everything between the ad and your phone.</h2>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Who it's for */}
-      <section className="v3-section studio-tight" aria-labelledby="studio-who-title">
-        <div className="v3-container">
-          <SectionHeader
-            eyebrow="Who it's for"
-            id="studio-who-title"
-            title="Any business that sells"
-            accent="a big-ticket service."
-            sub="If one good client is worth a lot to you, filtering out the rest is worth even more."
-          />
-          <ul className="studio-industries">
-            {industries.map((ind) => (
-              <li key={ind.label}>
-                <ind.icon size={18} aria-hidden="true" />
-                {ind.label}
-              </li>
+          <ol className="ledger">
+            {parts.map((p, i) => (
+              <Reveal key={p.name} className="ledger__row" delay={i * 0.05}>
+                <span className="ledger__n">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{p.name}</h3>
+                <p>{p.body}</p>
+              </Reveal>
             ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Example */}
-      <section className="v3-section studio-tight" id="example" aria-labelledby="studio-example-title">
-        <div className="v3-container">
-          <SectionHeader
-            eyebrow="In practice"
-            id="studio-example-title"
-            title="One system,"
-            accent="running for a real client."
-            sub="N. Mema Construction, a renovation company in Cyprus, runs on it today. Here is each step as their customers see it."
-          />
-          <Reveal className="studio-example">
-            <figure className="studio-tile">
-              <div className="studio-tile__media">
-                <img src="/studio/living.webp" alt="Living room, before and after an AI visualisation" loading="lazy" />
-              </div>
-              <figcaption>
-                <span>01 · Creative</span>Before and after AI visualisations from real rooms.
-              </figcaption>
-            </figure>
-            <figure className="studio-tile">
-              <div className="studio-tile__media studio-tile__media--video">
-                <video
-                  src="/studio/mema-ad.mp4"
-                  poster="/studio/mema-ad-poster.jpg"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  aria-label="Video ad for N. Mema Construction"
-                />
-              </div>
-              <figcaption>
-                <span>02 · Meta ads</span>The ad people see on Instagram and Facebook.
-              </figcaption>
-            </figure>
-            <figure className="studio-tile">
-              <div className="studio-tile__media studio-tile__media--screen">
-                <img src="/studio/form-renovate.webp" alt="Funnel question: what do you want to renovate?" loading="lazy" />
-              </div>
-              <figcaption>
-                <span>03 · Funnel</span>Five taps: the job, the area, ownership, budget, timing.
-              </figcaption>
-            </figure>
-            <figure className="studio-tile">
-              <div className="studio-tile__media studio-chat" aria-label="Example WhatsApp conversation">
-                <p className="studio-bubble studio-bubble--in">
-                  Hi Maria! 👋 Send us photos of your space and we'll prepare a free AI
-                  visualisation.
-                </p>
-                <div className="studio-bubble studio-bubble--out studio-bubble--photo">
-                  <span className="studio-crop studio-crop--before" />
-                  Here's my kitchen.
-                </div>
-                <div className="studio-bubble studio-bubble--in studio-bubble--photo">
-                  <span className="studio-crop studio-crop--after" />
-                  Here's your visualisation. When suits you for a call with the owner?
-                </div>
-              </div>
-              <figcaption>
-                <span>04 · AI agent</span>Writes first, collects photos, books the call. Example chat.
-              </figcaption>
-            </figure>
+          </ol>
+          <Reveal>
+            <p className="sx-fit">
+              It pays off when one client is worth thousands: <span>renovation</span>, <span>real estate</span>,{" "}
+              <span>clinics</span>, <span>gyms</span>, <span>venues</span> and <span>home services</span>.
+            </p>
           </Reveal>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="v3-final" aria-labelledby="studio-cta-title">
-        <div className="v3-final__mesh" aria-hidden="true" />
-        <div className="v3-final__noise" aria-hidden="true" />
-        <Reveal className="v3-container v3-final__inner">
-          <p className="v3-eyebrow v3-eyebrow--light">EventaPulse Studio</p>
-          <h2 id="studio-cta-title" className="v3-final__title">
-            Want this for <span className="v3-gradient-text">your business?</span>
-          </h2>
-          <p className="v3-final__sub">
-            Tell us what you sell and who you sell to. We'll show you how the system would work
-            for you.
-          </p>
-          <div className="v3-final__actions">
-            <Link to="/contact" className="v3-btn v3-btn--primary v3-btn--large">
-              Book a call
-              <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-          </div>
+      <section className="sx-cta" aria-labelledby="studio-cta-title">
+        <PulseArcs className="sx-cta__arcs" />
+        <Reveal className="v3-container sx-cta__inner">
+          <h2 id="studio-cta-title">Tell us what you sell.</h2>
+          <p>We'll show you what the route would look like for your business.</p>
+          <Link to="/contact" className="v3-btn v3-btn--primary v3-btn--large">
+            Book a call
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </Reveal>
       </section>
     </div>
